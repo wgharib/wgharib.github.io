@@ -1,3 +1,8 @@
 data/
 *.py
 *.xlsx
+
+# Local-only resume artifacts
+resume.html
+resume.pdf
+generate_resume_pdf.py
