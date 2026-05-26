@@ -1,8 +1,13 @@
 data/
 *.py
+!scripts/
+!scripts/*.py
 *.xlsx
+.venv/
+__pycache__/
+resume_source.md
 
 # Local-only resume artifacts
 resume.html
-resume.pdf
-generate_resume_pdf.py
+# resume.pdf is committed so the website can serve a Download link
+!resume.pdf
