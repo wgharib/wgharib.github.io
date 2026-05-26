@@ -112,8 +112,8 @@ def build_card() -> Image.Image:
     bullets = [
         "10+ years · Clinical Data Management & Bioinformatics",
         "GCP certified · GDPR · ISO-20916 · IVDR",
-        "CHUV · SOPHiA GENETICS · SIB · UniB",
-        "Python · R · SQL · Power BI · Docker · AWS",
+        "Public healthcare · private genomics · academic research",
+        "Python · R · SQL · Power BI · local AI/RAG",
     ]
     by = name_y + 132
     for line in bullets:

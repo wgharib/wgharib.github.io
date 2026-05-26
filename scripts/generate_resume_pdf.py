@@ -373,6 +373,58 @@ def render_soft_skills_compact(soft_skills: List[Dict], styles) -> Table:
   return tbl
 
 
+def split_skill_label(label: str) -> tuple[str, str]:
+  match = re.match(r"^([^()]+?)\s*\((.+)\)$", label or "")
+  if not match:
+    return label, ""
+  return match.group(1).strip(), match.group(2).strip()
+
+
+def render_technical_skills_compact(skills: List[Dict], styles) -> Table:
+  if not skills:
+    return Table([[paragraph("—", styles["Muted"])]], colWidths=[USABLE_W])
+  half_w = USABLE_W / 2 - 4
+  rows: List = []
+  for i in range(0, len(skills), 2):
+    row: List = []
+    for item in skills[i : i + 2]:
+      icon = skill_icon_drawing(item.get("icon"))
+      title, detail = split_skill_label(item.get("name", ""))
+      text = f"<b>{title}</b>"
+      if detail:
+        text += f"<br/><font color='{COLOR_MUTED}'>{detail}</font>"
+      cell = Table(
+        [[icon if icon is not None else Spacer(0.18 * inch, 0), paragraph(text, styles["Chip"])]],
+        colWidths=[0.24 * inch, half_w - 0.24 * inch],
+      )
+      cell.setStyle(
+        TableStyle(
+          [
+            ("VALIGN", (0, 0), (-1, -1), "TOP"),
+            ("LEFTPADDING", (0, 0), (-1, -1), 0),
+            ("TOPPADDING", (0, 0), (-1, -1), 2),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
+          ]
+        )
+      )
+      row.append(cell)
+    while len(row) < 2:
+      row.append(Spacer(0, 0))
+    rows.append(row)
+  tbl = Table(rows, colWidths=[half_w + 4, half_w + 4], hAlign="LEFT")
+  tbl.setStyle(
+    TableStyle(
+      [
+        ("VALIGN", (0, 0), (-1, -1), "TOP"),
+        ("LEFTPADDING", (0, 0), (-1, -1), 0),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 4),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
+      ]
+    )
+  )
+  return tbl
+
+
 def render_chips(items: List[Dict], styles, value_key="name") -> Table:
   if not items:
     return Table([[paragraph("—", styles["Muted"])]], colWidths=[6.5 * inch])
@@ -555,7 +607,7 @@ def build_pdf(data: dict) -> None:
 
   # Scannable headline tagline
   flow.append(paragraph(
-    "10+ yrs \u00b7 Clinical Data Management \u00b7 Bioinformatics \u00b7 Award-winning Lecturing \u00b7 CHUV \u00b7 SOPHiA GENETICS \u00b7 SIB \u00b7 UniB",
+    "10+ yrs \u00b7 Clinical Data Management \u00b7 Bioinformatics \u00b7 Data Quality \u00b7 Public Healthcare \u00b7 Private Genomics \u00b7 Academic Research",
     styles["Headline"]
   ))
   flow.append(Spacer(1, 4))
@@ -582,10 +634,7 @@ def build_pdf(data: dict) -> None:
 
   # Technical Skills
   flow.append(build_section_title("Technical Skills", styles))
-  for sk in skills:
-    name = sk.get("name", "")
-    level_pct = pct(sk.get("level", 0))
-    flow.append(render_skill_bar(name, level_pct, styles, icon_key=sk.get("icon")))
+  flow.append(render_technical_skills_compact(skills, styles))
   flow.append(Spacer(1, 5))
 
   # Soft Skills (compact 2-col grid)

@@ -5,7 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description"
-        content="Walid Gharib — Clinical Data Manager & Data Scientist in Switzerland. Healthcare analytics, clinical data management, bioinformatics, BI/Power BI, Python, R, SQL, GCP, GDPR, ISO-20916, IVDR. CHUV and SOPHiA GENETICS." />
+        content="Walid Gharib — Clinical Data Manager & Data Scientist in Switzerland. Healthcare analytics, clinical data management, bioinformatics, BI/Power BI, Python, R, SQL, GCP, GDPR, ISO-20916 and IVDR across public healthcare, private genomics and academic research." />
     <meta name="keywords"
         content="Clinical Data Manager, Data Scientist, Bioinformatics, Clinical Data Management, Healthcare Analytics, Data Quality, Power BI, Business Intelligence, Python, R, SQL, Bash, AWK, Docker, AWS, Azure, Cluster Computing, GCP, GDPR, ISO-20916, IVDR, Clinical Performance Studies, Genomics, NGS, WGS, WES, Single Cell, Phylogenetics, LLM, Teaching, Mentoring, CHUV, SOPHiA GENETICS, Switzerland, Lausanne" />
     <meta name="robots" content="index, follow" />
@@ -14,7 +14,7 @@
     <link rel="alternate" type="application/pdf" title="Walid Gharib — Resume (PDF)" href="resume.pdf" />
     <meta property="og:title" content="Walid Gharib | Clinical Data Manager & Data Scientist" />
     <meta property="og:description"
-        content="Clinical data manager and data scientist in Switzerland working on healthcare analytics, data quality, and teaching at CHUV and SOPHiA GENETICS." />
+        content="Clinical data manager and data scientist in Switzerland working across public healthcare, private genomics and academic research." />
     <meta property="og:url" content="https://wgharib.github.io/" />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://wgharib.github.io/assets/image/og-card.png" />
@@ -22,7 +22,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Walid Gharib | Clinical Data Manager & Data Scientist" />
     <meta name="twitter:description"
-        content="Clinical data manager and data scientist in Switzerland working on healthcare analytics, data quality, and teaching at CHUV and SOPHiA GENETICS." />
+        content="Clinical data manager and data scientist in Switzerland working across public healthcare, private genomics and academic research." />
     <meta name="twitter:image" content="https://wgharib.github.io/assets/image/og-card.png" />
     <title>Walid Gharib | Clinical Data Manager & Data Scientist</title>
     <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg" />
@@ -496,6 +496,35 @@
             margin-top: 16px;
         }
 
+        .tech-competencies {
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 10px;
+        }
+
+        .tech-skill {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 14px 16px;
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 12px;
+            align-items: start;
+        }
+
+        .tech-title {
+            font-weight: 700;
+            line-height: 1.25;
+        }
+
+        .tech-detail {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.45;
+            margin-top: 3px;
+        }
+
         .skill-row {
             display: grid;
             gap: 6px;
@@ -592,8 +621,8 @@
 
         .aside-grid {
             display: grid;
-            gap: 8px;
-            margin-top: 10px;
+            gap: 10px;
+            margin-top: 14px;
         }
 
         .aside {
@@ -602,6 +631,39 @@
             color: #314155;
             font-size: 14px;
             line-height: 1.55;
+        }
+
+        .credential-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .credential-label {
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .credential-value {
+            margin-top: 2px;
+            font-family: "Space Grotesk", "Sora", sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            line-height: 1.05;
+            color: var(--accent);
+        }
+
+        .credential-note {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.35;
         }
 
         .cta-row {
@@ -673,40 +735,6 @@
             }
         }
 
-        .recruiter-snapshot {
-            margin-top: 18px;
-            background: var(--panel);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-            padding: 16px;
-        }
-
-        .scan-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-            gap: 12px 16px;
-        }
-
-        .scan-label {
-            color: var(--muted);
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-
-        .scan-value {
-            margin-top: 4px;
-            font-weight: 700;
-            font-size: 14px;
-            line-height: 1.35;
-        }
-
-        .scan-item {
-            border-left: 3px solid rgba(42, 157, 143, 0.55);
-            padding-left: 12px;
-        }
     </style>
 </head>
 
@@ -757,29 +785,15 @@
                 </div>
             </div>
             <div class="panel">
-                <h2>Focus areas</h2>
+                <div class="credential-bar">
+                    <div>
+                        <div class="credential-label">Credential</div>
+                        <div class="credential-value">PhD</div>
+                    </div>
+                    <div class="credential-note">Data science & bioinformatics</div>
+                </div>
+                <h2>Professional focus</h2>
                 <div class="aside-grid" id="asides"></div>
-            </div>
-        </section>
-
-        <section class="recruiter-snapshot" aria-label="Recruiter quick scan">
-            <div class="scan-grid">
-            <div class="scan-item">
-                <div class="scan-label">Best fit</div>
-                <div class="scan-value">Clinical data management, data quality and healthcare analytics roles.</div>
-            </div>
-            <div class="scan-item">
-                <div class="scan-label">Proof</div>
-                <div class="scan-value">CHUV data warehouse KPIs, Power BI dashboards and multi-omics data stores.</div>
-            </div>
-            <div class="scan-item">
-                <div class="scan-label">Bridge</div>
-                <div class="scan-value">Bioinformatics, regulated product validation and local AI/RAG workflows.</div>
-            </div>
-            <div class="scan-item">
-                <div class="scan-label">Working style</div>
-                <div class="scan-value">Client-facing, multilingual, cross-functional and award-winning lecturer.</div>
-            </div>
             </div>
         </section>
 
@@ -804,7 +818,7 @@
 
         <section id="skills">
             <div class="section-title">Technical Skills</div>
-            <div class="skills-grid" id="tech-skills"></div>
+            <div class="skills-grid tech-competencies" id="tech-skills"></div>
             <div class="section-title" style="margin-top:22px;">Soft Skills</div>
             <div class="skills-grid" id="soft-skills"></div>
             <div class="section-title" style="margin-top:22px;">Languages</div>
@@ -827,8 +841,8 @@
     <script id="resume-json" type="application/json">
 {
     "text_blocks": {
-        "intro": "Clinical data manager and data scientist with 10+ years across CHUV, SOPHiA GENETICS, SIB and UniB. I improve clinical research data quality, turn complex genomics and health data into usable evidence, and build analytics workflows clinicians and teams can trust.",
-        "industy_experience_aside": "Clinical data management, product validation, dashboarding and client-facing bioinformatics across hospital and industry settings.",
+        "intro": "Clinical data manager and data scientist with 10+ years across public healthcare, private genomics and academic research institutes. I improve clinical research data quality, turn complex genomics and health data into usable evidence, and build analytics workflows clinicians and teams can trust.",
+        "industy_experience_aside": "Clinical data management, product validation, data warehouse quality, dashboarding and client-facing bioinformatics across public and private healthcare settings.",
         "teaching_experience_aside": "Award-winning lecturer and trainer in bioinformatics, data analysis and reproducibility, with experience teaching clinicians, researchers and mixed technical audiences."
     },
     "entries": [
@@ -945,64 +959,34 @@
     ],
     "skills": [
         {
-            "name": "R",
-            "level": 4.0,
-            "icon": "r-lang"
-        },
-        {
-            "name": "Python",
+            "name": "Programming & analytics (R, Python, SQL, Bash)",
             "level": 4.0,
             "icon": "python"
         },
         {
-            "name": "Bash",
+            "name": "Clinical data & BI (Power BI, KPIs, dashboards)",
             "level": 4.0,
-            "icon": "terminal"
-        },
-        {
-            "name": "SQL",
-            "level": 3.0,
-            "icon": "database"
-        },
-        {
-            "name": "AWK",
-            "level": 3.0,
-            "icon": "terminal"
-        },
-        {
-            "name": "Cluster computing",
-            "level": 4.0,
-            "icon": "server"
-        },
-        {
-            "name": "Cloud computing (AWS, Azure)",
-            "level": 4.0,
-            "icon": "cloud"
-        },
-        {
-            "name": "Docker",
-            "level": 3.5,
-            "icon": "container"
-        },
-        {
-            "name": "BI (Power BI)",
-            "level": 3.0,
             "icon": "bar-chart"
         },
         {
-            "name": "Local AI / RAG",
+            "name": "Bioinformatics & multi-omics (NGS, WGS/WES, RNA-seq)",
+            "level": 4.0,
+            "icon": "database"
+        },
+        {
+            "name": "AI automation (local AI, RAG, LLM workflows, n8n)",
             "level": 3.0,
             "icon": "brain-circuit"
         },
         {
-            "name": "n8n automation pipelines",
-            "level": 3.0,
-            "icon": "workflow"
+            "name": "Infrastructure (HPC, cloud, Docker/Compose, model hosting)",
+            "level": 4.0,
+            "icon": "server"
         },
         {
-            "name": "On-site model hosting",
-            "level": 3.0,
-            "icon": "cpu"
+            "name": "Data engineering (clinical stores, extraction, interoperability)",
+            "level": 3.5,
+            "icon": "workflow"
         }
     ],
     "soft_skills": [
@@ -1083,7 +1067,7 @@
             "value": "Vaud, CH"
         }
     ],
-    "generated_at": "2026-05-26T10:02:23.134843Z",
+    "generated_at": "2026-05-26T13:49:02.235953Z",
     "source": "resume_source.md"
 }
         </script>
@@ -1263,6 +1247,31 @@
             });
         };
 
+        const splitSkillLabel = (label = "") => {
+            const match = label.match(/^([^()]+?)\s*\((.+)\)$/);
+            if (!match) return { title: label, detail: "" };
+            return { title: match[1].trim(), detail: match[2].trim() };
+        };
+
+        const renderTechnicalSkills = (data) => {
+            const wrap = document.getElementById("tech-skills");
+            wrap.innerHTML = "";
+            (data || []).forEach(skill => {
+                const item = document.createElement("div");
+                item.className = "tech-skill";
+                const { title, detail } = splitSkillLabel(skill.name || "");
+                const iconHtml = skillIconHTML(skill.icon || "default");
+                item.innerHTML = `
+                    ${iconHtml}
+                    <div>
+                        <div class="tech-title">${title}</div>
+                        ${detail ? `<div class="tech-detail">${detail}</div>` : ""}
+                    </div>
+                `;
+                wrap.appendChild(item);
+            });
+        };
+
         const renderSoftSkills = (data) => {
             const wrap = document.getElementById("soft-skills");
             if (!wrap) return;
@@ -1313,8 +1322,10 @@
             const wrap = document.getElementById("asides");
             wrap.innerHTML = "";
             const items = [
-                { label: "Clinical and industry depth", text: textBlocks.industy_experience_aside },
-                { label: "Lecturing and knowledge transfer", text: textBlocks.teaching_experience_aside }
+                { label: "Clinical data management", text: "Data quality, data warehouse KPIs, reporting and clinical research operations." },
+                { label: "Bioinformatics & multi-omics", text: "Genomics, NGS, RNA-seq and complex biomedical datasets." },
+                { label: "Analytics automation", text: "Power BI dashboards, Python/R workflows, local AI, RAG and n8n pipelines." },
+                { label: "Stakeholder communication", text: "Client-facing bioinformatics, lecturing and cross-functional healthcare collaboration." }
             ].filter(item => item.text);
             items.forEach(item => {
                 const div = document.createElement("div");
@@ -1417,7 +1428,7 @@
                 renderIconRail(contacts, "contact-chips");
                 renderAsides(data.text_blocks || {});
                 setFocusFilter("all");
-                renderSkills(data.skills || [], "tech-skills");
+                renderTechnicalSkills(data.skills || []);
                 renderSoftSkills(data.soft_skills || []);
                 renderSkills(data.languages || [], "lang-skills", { defaultIcon: "language" });
                 renderPublications(data.entries || []);
