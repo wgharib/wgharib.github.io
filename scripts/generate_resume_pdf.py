@@ -535,7 +535,7 @@ def build_pdf(data: dict) -> None:
   entries = data.get("entries", [])
   contacts = [item for item in data.get("contact_info", []) if item["id"] in {"email", "linkedin", "citizenship", "home"} and "chuv.ch" not in item["value"].lower()]
   heading = [
-    paragraph(f"Walid <b><font color='#{COLOR_PRIMARY.hexval()[2:]}' >Gharib</font></b>", styles["Name"]),
+    paragraph(f"{NAME}, PhD", styles["Name"]),
     paragraph(TITLE, styles["Subtitle"]),
     render_contact(contacts, styles),
   ]
