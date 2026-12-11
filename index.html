@@ -5,16 +5,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description"
-        content="Walid Gharib — Clinical Data Manager & Data Scientist in Switzerland. Healthcare analytics, clinical data management, bioinformatics, BI/Power BI, Python, R, SQL, GCP, GDPR, ISO-20916 and IVDR across public healthcare, private genomics and academic research." />
-    <meta name="keywords"
-        content="Clinical Data Manager, Data Scientist, Bioinformatics, Clinical Data Management, Healthcare Analytics, Data Quality, Power BI, Business Intelligence, Python, R, SQL, Bash, AWK, Docker, AWS, Azure, Cluster Computing, GCP, GDPR, ISO-20916, IVDR, Clinical Performance Studies, Genomics, NGS, WGS, WES, Single Cell, Phylogenetics, LLM, Teaching, Mentoring, CHUV, SOPHiA GENETICS, Switzerland, Lausanne" />
+        content="Walid Gharib, PhD. Clinical data management, private genomics and hands-on teaching in bioinformatics and research computing in Switzerland." />
     <meta name="robots" content="index, follow" />
     <meta name="author" content="Walid Gharib" />
     <link rel="canonical" href="https://wgharib.github.io/" />
     <link rel="alternate" type="application/pdf" title="Walid Gharib — Resume (PDF)" href="resume.pdf" />
     <meta property="og:title" content="Walid Gharib | Clinical Data Manager & Data Scientist" />
     <meta property="og:description"
-        content="Clinical data manager and data scientist in Switzerland working across public healthcare, private genomics and academic research." />
+        content="Clinical data management, genomics and hands-on scientific teaching across Swiss hospitals, industry and universities." />
     <meta property="og:url" content="https://wgharib.github.io/" />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://wgharib.github.io/assets/image/og-card.png" />
@@ -22,7 +20,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Walid Gharib | Clinical Data Manager & Data Scientist" />
     <meta name="twitter:description"
-        content="Clinical data manager and data scientist in Switzerland working across public healthcare, private genomics and academic research." />
+        content="Clinical data management, genomics and hands-on scientific teaching across Swiss hospitals, industry and universities." />
     <meta name="twitter:image" content="https://wgharib.github.io/assets/image/og-card.png" />
     <title>Walid Gharib | Clinical Data Manager & Data Scientist</title>
     <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg" />
@@ -39,7 +37,7 @@
             "@context": "https://schema.org",
             "@type": "Person",
             "name": "Walid Gharib",
-            "jobTitle": "Clinical Data Manager & Data Scientist",
+            "jobTitle": "Senior Clinical Data Manager",
             "url": "https://wgharib.github.io/",
             "image": "https://wgharib.github.io/assets/image/WalidGharib.png",
             "email": "mailto:walid.gharib1@gmail.com",
@@ -283,6 +281,13 @@
             height: 48px;
         }
 
+        .header-keywords {
+            margin: 12px 0 0;
+            color: var(--accent);
+            font-size: 13px;
+            text-wrap: pretty;
+        }
+
         .summary {
             margin: 12px 0 0;
             font-size: 15px;
@@ -396,6 +401,11 @@
             display: block;
         }
 
+        .timeline-bullets a {
+            color: var(--accent);
+            text-underline-offset: 3px;
+        }
+
         .icon-btn {
             width: 46px;
             height: 46px;
@@ -497,7 +507,7 @@
         }
 
         .tech-competencies {
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
             gap: 10px;
         }
 
@@ -735,6 +745,22 @@
             }
         }
 
+        @media (max-width: 640px) {
+            .nav { flex-wrap: wrap; gap: 8px; padding: 10px 16px; }
+            nav { display: flex; flex-wrap: wrap; gap: 14px; }
+            nav a { margin-left: 0; font-size: 14px; }
+            main { padding: 14px 16px 40px; }
+            section[id] { scroll-margin-top: 112px; }
+            .hero-header { gap: 12px; }
+            .hero-text { min-width: 0; }
+            .panel h1 { font-size: 28px; }
+            .avatar-frame { width: 70px; height: 70px; border-radius: 12px; }
+            :is(.contact-chips, .contact-icons) .icon-btn:first-child::after {
+                left: 0;
+                transform: none;
+            }
+        }
+
     </style>
 </head>
 
@@ -770,6 +796,7 @@
                         <img src="assets/image/WalidGharib.png" alt="Portrait of Walid Gharib" />
                     </div>
                 </div>
+                <p class="header-keywords" id="header-keywords"></p>
                 <p class="summary" id="intro"></p>
                 <div class="contact-chips" id="contact-chips"></div>
                 <div class="cta-row" style="margin-top:18px;">
@@ -803,12 +830,20 @@
                 <button class="filter-btn active" type="button" data-focus="all">All</button>
                 <button class="filter-btn" type="button" data-focus="clinical">Clinical & product</button>
                 <button class="filter-btn" type="button" data-focus="research">Research</button>
-                <button class="filter-btn" type="button" data-focus="lecturing">Lecturing</button>
+                <button class="filter-btn" type="button" data-focus="lecturing">Teaching</button>
                 <button class="filter-btn" type="button" data-focus="education">Education</button>
             </div>
-            <div class="timeline" id="industry-timeline"></div>
-            <div class="section-title" id="research-title" style="margin-top:22px;">Research & Teaching</div>
-            <div class="timeline" id="research-timeline"></div>
+            <div data-experience="industry_positions">
+                <div class="timeline" id="industry-timeline"></div>
+            </div>
+            <div data-experience="research_positions">
+                <h2 class="section-title">Research</h2>
+                <div class="timeline" id="research-timeline"></div>
+            </div>
+            <div data-experience="teaching_positions">
+                <h2 class="section-title">Teaching</h2>
+                <div class="timeline" id="teaching-timeline"></div>
+            </div>
         </section>
 
         <section id="education" class="education-section">
@@ -819,10 +854,8 @@
         <section id="skills">
             <div class="section-title">Technical Skills</div>
             <div class="skills-grid tech-competencies" id="tech-skills"></div>
-            <div class="section-title" style="margin-top:22px;">Soft Skills</div>
-            <div class="skills-grid" id="soft-skills"></div>
-            <div class="section-title" style="margin-top:22px;">Languages</div>
-            <div class="skills-grid" id="lang-skills"></div>
+            <div class="section-title" style="margin-top:22px;">Working languages</div>
+            <p class="muted" id="lang-skills"></p>
         </section>
 
         <section>
@@ -841,64 +874,63 @@
     <script id="resume-json" type="application/json">
 {
     "text_blocks": {
-        "intro": "Clinical data manager and data scientist with 10+ years across public healthcare, private genomics and academic research institutes. I improve clinical research data quality, turn complex genomics and health data into usable evidence, and build analytics workflows clinicians and teams can trust.",
-        "industy_experience_aside": "Clinical data management, product validation, data warehouse quality, dashboarding and client-facing bioinformatics across public and private healthcare settings.",
-        "teaching_experience_aside": "Award-winning lecturer and trainer in bioinformatics, data analysis and reproducibility, with experience teaching clinicians, researchers and mixed technical audiences."
+        "header_keywords": "Clinical Data Management · Bioinformatics · Scientific Training · Data Quality · Public Healthcare · Private Genomics · Academic Research",
+        "intro": "Clinical data manager and data scientist with 10+ years across public healthcare, private genomics and academic research institutes. I improve clinical research data quality, turn complex genomics and health data into usable evidence, and build analytics workflows clinicians and teams can trust. Alongside this work, I design and deliver scientific training, supervise projects and help colleagues and interns develop their skills.",
+        "focus_clinical": "Clinical data management, data warehouse quality and reporting for clinical research at CHUV.",
+        "focus_industry": "Client-facing bioinformatics and clinical performance studies at SOPHiA GENETICS, from gene-panel design to product validation.",
+        "focus_ai": "Clinical analytics, workflow automation and local AI tools.",
+        "focus_teaching": "Scientific training and course development at SIB, with ongoing teaching at the University of Bern."
     },
     "entries": [
         {
             "section": "education",
-            "title": "PhD. Data science, Bioinformatics",
-            "org": "University of Lausanne (UNIL)",
+            "title": "PhD in Bioinformatics",
+            "org": "University of Lausanne",
             "location": "Lausanne, Switzerland",
             "span": "2009 – 2013",
             "bullets": [
-                "Researched gene similarity between human and other mammalian species.",
-                "Built simulations of genomic mutation processes to test the limits of prediction models."
+                "Researched gene similarity between human and other mammalian species and used simulations of genomic mutation to test the limits of prediction models.",
+                "Received the Excellence in Teaching Award 2012 (UNIL-FBM)."
             ]
         },
         {
             "section": "education",
-            "title": "CAS - Certificate of Advanced Studies: Healthcare management",
-            "org": "Faculty of Business and Economics (HEC)",
+            "title": "Certificate of Advanced Studies in Healthcare Management",
+            "org": "HEC Lausanne, University of Lausanne",
             "location": "Lausanne, Switzerland",
             "span": "2011 – 2012",
-            "bullets": [
-                "Studied strategic planning for healthcare institutions, KPI development, and clinical/public-health decision evaluation."
-            ]
+            "bullets": []
         },
         {
             "section": "education",
-            "title": "MSc. Masters of Science: Bioinformatics",
-            "org": "University of Bordeaux (UB)",
+            "title": "MSc in Bioinformatics",
+            "org": "University of Bordeaux",
             "location": "Bordeaux, France",
             "span": "2007 – 2009",
-            "bullets": [
-                "Master thesis: database restructuring."
-            ]
+            "bullets": []
         },
         {
             "section": "industry_positions",
             "title": "Senior Clinical Data Manager",
-            "org": "CHUV - Lausanne University Hospital",
+            "org": "CHUV – Lausanne University Hospital",
             "location": "Lausanne, Switzerland",
-            "span": "2023 – current",
+            "span": "2023 – present",
             "bullets": [
-                "Leading a Data Quality initiative with consistency, completeness and interoperability KPIs across the clinical data warehouse.",
-                "Building Power BI dashboards for real-time monitoring of data quality, reporting and clinical research analytics.",
-                "Centralising multi-omics data (WGS, WES, RNA-seq) into a unified clinical research data store.",
-                "Developing LLM-assisted extraction and automation workflows for clinical data operations."
+                "Lead a clinical data warehouse quality initiative, using BI dashboards to monitor consistency, completeness and interoperability and support reporting and clinical research analytics.",
+                "Bring multi-omics data (WGS, WES, RNA-seq) together in a shared clinical research data store.",
+                "Directly supervised three interns over the past three years, providing training, overseeing their projects and supporting their development.",
+                "Built an internal AI pipeline to support my own and colleagues’ work, with verification and validation central to its use."
             ]
         },
         {
             "section": "industry_positions",
             "title": "Senior Data Scientist - Product Validation and Compliance",
-            "org": "SOPHiA GENETICS [TM](https://www.sophiagenetics.com/)",
+            "org": "SOPHiA GENETICS",
             "location": "Saint-Sulpice, Switzerland",
             "span": "2022 – 2023",
             "bullets": [
-                "Planned, monitored and reported clinical performance studies with a strong data-management focus.",
-                "Applied Good Clinical Practice certification in clinical performance study workflows.",
+                "Prepared project, data transfer and monitoring plans for clinical performance studies, and coordinated with international contract research organisations (CROs).",
+                "Monitored and reported clinical performance studies, applying Good Clinical Practice (GCP) principles.",
                 "Worked with GDPR, ISO-20916 and IVDR expectations for product validation.",
                 "Defined state-of-the-art evidence and key performance metrics through systematic research."
             ]
@@ -906,18 +938,39 @@
         {
             "section": "industry_positions",
             "title": "Data Scientist - Client-Facing Bioinformatician",
-            "org": "SOPHiA GENETICS [TM](https://www.sophiagenetics.com/)",
+            "org": "SOPHiA GENETICS",
             "location": "Saint-Sulpice, Switzerland",
             "span": "2020 – 2022",
             "bullets": [
-                "Designed gene-panel products and supported routine product usage.",
-                "Presented analytical performance and implementation details to hospital and clinical genomics clients."
+                "Contributed to the development and delivery of gene-panel products and presented their analytical performance to clients."
+            ]
+        },
+        {
+            "section": "teaching_positions",
+            "title": "Instructor (concurrent teaching)",
+            "org": "University of Bern",
+            "location": "Bern, Switzerland",
+            "span": "2017 – present",
+            "bullets": [
+                "Proposed, developed and taught a [course on coding with AI and security awareness](https://junioracademics.unibe.ch/kompetenzen/transferable_skills/resources/fall_2026/secure_coding_with_ai_hs26_enlight/secure_coding_with_ai_hs26/index_ger.html) in 2026.",
+                "Teach introductory data science with R."
+            ]
+        },
+        {
+            "section": "teaching_positions",
+            "title": "Lecturer & Trainer",
+            "org": "SIB Swiss Institute of Bioinformatics",
+            "location": "Bern, Switzerland",
+            "span": "2015 – 2019",
+            "bullets": [
+                "Delivered more than 20 courses in bioinformatics and scientific programming, and developed materials for classroom and online teaching.",
+                "Contributed to training-needs assessment and course portfolio development, trained colleagues and represented SIB in ELIXIR and at Swiss universities."
             ]
         },
         {
             "section": "research_positions",
             "title": "Data Scientist",
-            "org": "University of Bern (UniB)",
+            "org": "University of Bern",
             "location": "Bern, Switzerland",
             "span": "2015 – 2019",
             "bullets": [
@@ -928,7 +981,7 @@
         {
             "section": "research_positions",
             "title": "Researcher/Post-doc",
-            "org": "Swiss Institute of Bioinformatics (SIB)",
+            "org": "SIB Swiss Institute of Bioinformatics",
             "location": "Lausanne, Switzerland",
             "span": "2014 – 2015",
             "bullets": [
@@ -936,113 +989,52 @@
             ]
         },
         {
-            "section": "teaching_positions",
-            "title": "Data Science Lecturer & Trainer",
-            "org": "Swiss Institute of Bioinformatics (SIB)",
-            "location": "Bern, Switzerland",
-            "span": "2015 – 2019",
-            "bullets": [
-                "Taught clinical bioinformatics, NGS analysis, reproducibility, R and Python to clinicians and researchers.",
-                "Received the Excellence in Teaching Award 2012 (UNIL-FBM)."
-            ]
-        },
-        {
             "section": "academic_articles",
-            "title": "Peer-reviewed publications",
-            "org": "All academic activities",
-            "location": "Switzerland",
+            "title": "Research publications",
+            "org": "",
+            "location": "",
             "span": "2013 – 2021",
             "bullets": [
-                "[Available publicly at Google Scholar](https://scholar.google.com/citations?user=HeZAsLkAAAAJ&hl=en)"
+                "[Publications on Google Scholar](https://scholar.google.com/citations?user=HeZAsLkAAAAJ&hl=en)"
             ]
         }
     ],
     "skills": [
         {
             "name": "Programming & analytics (R, Python, SQL, Bash)",
-            "level": 4.0,
             "icon": "python"
         },
         {
-            "name": "Clinical data & BI (Power BI, KPIs, dashboards)",
-            "level": 4.0,
+            "name": "Clinical data & BI (BI technologies, dashboarding and quality indicators)",
             "icon": "bar-chart"
         },
         {
-            "name": "Bioinformatics & multi-omics (NGS, WGS/WES, RNA-seq)",
-            "level": 4.0,
+            "name": "Bioinformatics & multi-omics (Whole-genome and targeted sequencing, transcriptomics and multi-omics analysis)",
             "icon": "database"
         },
         {
-            "name": "AI automation (local AI, RAG, LLM workflows, n8n)",
-            "level": 3.0,
+            "name": "AI automation (Local models and language model workflows)",
             "icon": "brain-circuit"
         },
         {
             "name": "Infrastructure (HPC, cloud, Docker/Compose, model hosting)",
-            "level": 4.0,
             "icon": "server"
         },
         {
-            "name": "Data engineering (clinical stores, extraction, interoperability)",
-            "level": 3.5,
+            "name": "Data engineering (Clinical data stores, extraction, interoperability)",
             "icon": "workflow"
         }
     ],
-    "soft_skills": [
-        {
-            "name": "Client communication & presentation",
-            "icon": "presentation",
-            "evidence": "Client-facing bioinformatician at SOPHiA GENETICS, presenting analytical performance to hospital and genomics clients."
-        },
-        {
-            "name": "Cross-functional collaboration",
-            "icon": "users",
-            "evidence": "Works across clinicians, IT, omics teams and grant offices at CHUV."
-        },
-        {
-            "name": "Teaching & mentoring",
-            "icon": "graduation-cap",
-            "evidence": "SIB trainer and award-winning lecturer for clinicians, researchers and mixed technical audiences."
-        },
-        {
-            "name": "Project leadership",
-            "icon": "flag",
-            "evidence": "Leads data-quality work at CHUV and coordinated clinical performance study workflows."
-        },
-        {
-            "name": "Regulatory & compliance mindset",
-            "icon": "shield-check",
-            "evidence": "Applies clinical research, data protection and product-validation constraints without overcomplicating delivery."
-        },
-        {
-            "name": "Analytical problem solving",
-            "icon": "lightbulb",
-            "evidence": "PhD-trained data scientist designing simulations, KPIs, dashboards and analytics workflows."
-        },
-        {
-            "name": "Multilingual & intercultural",
-            "icon": "globe",
-            "evidence": "Works in English, French and Arabic across Swiss, French and international teams."
-        },
-        {
-            "name": "Quality & attention to detail",
-            "icon": "target",
-            "evidence": "Focuses on completeness, consistency and interoperability in regulated health-data contexts."
-        }
-    ],
+    "soft_skills": [],
     "languages": [
         {
-            "name": "English",
-            "level": 4.0
+            "name": "English"
         },
         {
-            "name": "French",
-            "level": 5.0
+            "name": "French"
         },
         {
-            "name": "Arabic",
-            "level": 5.0
+            "name": "Arabic"
         }
     ],
     "contact_info": [
@@ -1067,7 +1059,7 @@
             "value": "Vaud, CH"
         }
     ],
-    "generated_at": "2026-05-26T13:49:02.235953Z",
+    "generated_at": "2026-12-11T13:36:13.741340Z",
     "source": "resume_source.md"
 }
         </script>
@@ -1218,33 +1210,29 @@
                     <span><i class="fa-solid fa-building"></i> ${org}</span>
                     <span><i class="fa-solid fa-location-dot"></i> ${location}</span>
                 </div>
-                <ul class="timeline-bullets">${(bullets || []).map(b => `<li>${b}</li>`).join("")}</ul>
             `;
+            if (bullets?.length) {
+                const list = document.createElement("ul");
+                list.className = "timeline-bullets";
+                bullets.forEach(text => {
+                    const line = document.createElement("li");
+                    let offset = 0;
+                    for (const match of text.matchAll(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g)) {
+                        const link = document.createElement("a");
+                        link.href = match[2];
+                        link.textContent = match[1];
+                        line.append(text.slice(offset, match.index), link);
+                        offset = match.index + match[0].length;
+                    }
+                    line.append(text.slice(offset));
+                    list.appendChild(line);
+                });
+                item.appendChild(list);
+            }
             item.addEventListener("mouseenter", () => item.classList.add("active"));
             item.addEventListener("mouseleave", () => item.classList.remove("active"));
             item.addEventListener("click", () => item.classList.toggle("active"));
             return item;
-        };
-
-        const renderSkills = (data, target, options = {}) => {
-            const wrap = document.getElementById(target);
-            wrap.innerHTML = "";
-            const defaultIcon = options.defaultIcon || null;
-            (data || []).forEach(skill => {
-                const row = document.createElement("div");
-                row.className = "skill-row card";
-                const percent = Math.min(100, (Number(skill.level) / 5) * 100);
-                const iconKey = skill.icon || defaultIcon;
-                const iconHtml = iconKey ? skillIconHTML(iconKey) : "";
-                row.innerHTML = `
-                    <div class="skill-head">
-                        <span class="skill-name">${iconHtml}<span>${skill.name}</span></span>
-                        <span class="muted">${percent.toFixed(0)}%</span>
-                    </div>
-                    <div class="bar"><span style="--w:${percent}%"></span></div>
-                `;
-                wrap.appendChild(row);
-            });
         };
 
         const splitSkillLabel = (label = "") => {
@@ -1272,31 +1260,13 @@
             });
         };
 
-        const renderSoftSkills = (data) => {
-            const wrap = document.getElementById("soft-skills");
-            if (!wrap) return;
-            wrap.innerHTML = "";
-            (data || []).forEach(skill => {
-                const item = document.createElement("div");
-                item.className = "soft-skill";
-                const iconHtml = skillIconHTML(skill.icon || "default");
-                const evidence = skill.evidence ? `<div class="evidence">${skill.evidence}</div>` : "";
-                item.innerHTML = `
-                    <div class="skill-head">
-                        <span class="skill-name">${iconHtml}<span>${skill.name}</span></span>
-                    </div>
-                    ${evidence}
-                `;
-                wrap.appendChild(item);
-            });
-        };
-
         const renderIconRail = (contactInfo, targetId, options = {}) => {
             const wrap = document.getElementById(targetId);
             if (!wrap) return;
             wrap.innerHTML = "";
             const list = contactInfo || [];
             const limit = options.limit || list.length;
+            const labels = { linkedin: "LinkedIn", scholar: "Google Scholar" };
             list.slice(0, limit).forEach(c => {
                 const href = contactHref(c);
                 const icon = iconHTML(c.icon, 22);
@@ -1304,7 +1274,7 @@
                 const el = document.createElement(tag);
                 el.className = "icon-btn secondary";
                 el.innerHTML = icon;
-                const label = cleanValue(c.value) || c.id || "contact";
+                const label = labels[c.id] || cleanValue(c.value) || c.id || "contact";
                 el.setAttribute("data-tip", label);
                 el.setAttribute("aria-label", label);
                 if (href) {
@@ -1322,10 +1292,10 @@
             const wrap = document.getElementById("asides");
             wrap.innerHTML = "";
             const items = [
-                { label: "Clinical data management", text: "Data quality, data warehouse KPIs, reporting and clinical research operations." },
-                { label: "Bioinformatics & multi-omics", text: "Genomics, NGS, RNA-seq and complex biomedical datasets." },
-                { label: "Analytics automation", text: "Power BI dashboards, Python/R workflows, local AI, RAG and n8n pipelines." },
-                { label: "Stakeholder communication", text: "Client-facing bioinformatics, lecturing and cross-functional healthcare collaboration." }
+                { label: "Clinical data management", text: textBlocks.focus_clinical },
+                { label: "Genomics in industry", text: textBlocks.focus_industry },
+                { label: "Analytics automation", text: textBlocks.focus_ai },
+                { label: "Scientific training", text: textBlocks.focus_teaching }
             ].filter(item => item.text);
             items.forEach(item => {
                 const div = document.createElement("div");
@@ -1349,6 +1319,7 @@
             const sections = focusSections[focus] || focusSections.all;
             document.querySelectorAll(".filter-btn").forEach(btn => {
                 btn.classList.toggle("active", btn.dataset.focus === focus);
+                btn.setAttribute("aria-pressed", String(btn.dataset.focus === focus));
             });
             renderExperience(resumeEntries, sections);
             renderEducation(resumeEntries, sections.includes("education"));
@@ -1361,32 +1332,19 @@
         };
 
         const renderExperience = (entries, sections = focusSections.all) => {
-            const bySection = (section) => entries.filter(e => e.section === section);
-            const industryWrap = document.getElementById("industry-timeline");
-            const researchWrap = document.getElementById("research-timeline");
-            const researchTitle = document.getElementById("research-title");
-            industryWrap.innerHTML = "";
-            researchWrap.innerHTML = "";
-            if (sections.includes("industry_positions")) {
-                bySection("industry_positions").forEach(item => industryWrap.appendChild(entryTimelineItem(item)));
-            }
-            const researchItems = [
-                ...(sections.includes("research_positions") ? bySection("research_positions") : []),
-                ...(sections.includes("teaching_positions") ? bySection("teaching_positions") : [])
-            ];
-            researchItems.forEach(item => researchWrap.appendChild(entryTimelineItem(item)));
-            const showResearch = researchItems.length > 0;
-            researchTitle.style.display = showResearch ? "flex" : "none";
-            researchWrap.style.display = showResearch ? "grid" : "none";
-            industryWrap.style.display = industryWrap.children.length ? "grid" : "none";
+            document.querySelectorAll("[data-experience]").forEach(group => {
+                const section = group.dataset.experience;
+                const matches = sections.includes(section) ? entries.filter(entry => entry.section === section) : [];
+                group.hidden = matches.length === 0;
+                group.querySelector(".timeline").replaceChildren(...matches.map(entryTimelineItem));
+            });
         };
 
         const renderEducation = (entries, visible = true) => {
             const section = document.querySelector(".education-section");
             if (section) section.style.display = visible ? "block" : "none";
             const wrap = document.getElementById("education-timeline");
-            wrap.innerHTML = "";
-            entries.filter(e => e.section === "education").forEach(item => wrap.appendChild(entryTimelineItem(item)));
+            wrap.replaceChildren(...entries.filter(entry => entry.section === "education").map(entryTimelineItem));
         };
 
         const renderPublications = (entries) => {
@@ -1414,6 +1372,9 @@
         };
 
         const renderIntro = (textBlocks) => {
+            const keywords = document.getElementById("header-keywords");
+            keywords.textContent = textBlocks.header_keywords || "";
+            keywords.hidden = !textBlocks.header_keywords;
             const introEl = document.getElementById("intro");
             introEl.textContent = textBlocks.intro || "";
         };
@@ -1429,8 +1390,7 @@
                 renderAsides(data.text_blocks || {});
                 setFocusFilter("all");
                 renderTechnicalSkills(data.skills || []);
-                renderSoftSkills(data.soft_skills || []);
-                renderSkills(data.languages || [], "lang-skills", { defaultIcon: "language" });
+                document.getElementById("lang-skills").textContent = (data.languages || []).map(language => language.name).join(" · ");
                 renderPublications(data.entries || []);
                 renderContactCards(contacts);
             } catch (err) {

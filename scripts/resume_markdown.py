@@ -78,13 +78,14 @@ def _parse_skills(lines: List[str]) -> List[Dict[str, Any]]:
         if not line.strip().startswith("- "):
             continue
         parts = _split_pipe(line.strip()[2:])
-        if len(parts) < 2:
+        if not parts[0]:
             continue
-        try:
-            level = float(parts[1])
-        except ValueError:
-            continue
-        item: Dict[str, Any] = {"name": parts[0], "level": level}
+        item: Dict[str, Any] = {"name": parts[0]}
+        if len(parts) >= 2 and parts[1]:
+            try:
+                item["level"] = float(parts[1])
+            except ValueError:
+                item["icon"] = parts[1]
         if len(parts) >= 3 and parts[2]:
             item["icon"] = parts[2]
         skills.append(item)

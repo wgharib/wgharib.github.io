@@ -20,6 +20,7 @@ try:
   from reportlab.platypus import (
     Flowable,
     Image,
+    KeepTogether,
     ListFlowable,
     ListItem,
     Paragraph,
@@ -44,7 +45,7 @@ TITLE = "Clinical Data Manager & Data Scientist"
 # Page geometry
 PAGE_W = A4[0]   # 595.28 pt
 MARGIN = 32
-USABLE_W = PAGE_W - 2 * MARGIN  # ~531 pt
+USABLE_W = PAGE_W - 2 * MARGIN - 12
 
 # Palette inspired by the provided PNG
 COLOR_PRIMARY = colors.HexColor("#1f2a44")
@@ -157,7 +158,7 @@ def linkify(text: str) -> str:
   # Convert simple markdown links [text](url) to HTML anchors
   def repl(match: re.Match) -> str:
     label, url = match.group(1), match.group(2)
-    return f"<a href='{url}' color='blue'>{label}</a>"
+    return f"<a href='{url}' color='#225382'>{label}</a>"
 
   text = re.sub(r"\[([^\]]+)\]\(([^\)]+)\)", repl, text)
   return text
@@ -191,7 +192,7 @@ def entry_block(entry: Dict, styles) -> List:
   span = entry.get("span", "")
   bullets = entry.get("bullets") or []
   header = f"<b>{title}</b>"
-  meta = " | ".join(bit for bit in [org, loc, span] if bit)
+  meta = "  |  ".join(bit for bit in [span, org, loc] if bit)
   parts.append(paragraph(header, styles["EntryTitle"]))
   if meta:
     parts.append(paragraph(meta, styles["Muted"]))
@@ -206,9 +207,7 @@ def render_entries(entries: List[Dict], section: str, styles) -> List:
   for entry in entries:
     if entry.get("section") != section:
       continue
-    flow.extend(entry_block(entry, styles))
-  if not flow:
-    flow.append(paragraph("—", styles["Muted"]))
+    flow.append(KeepTogether(entry_block(entry, styles)))
   return flow
 
 
@@ -241,22 +240,18 @@ class TimelineMarker(Flowable):
     c.circle(cx, h - radius - 2, radius + 1.6, stroke=1, fill=0)
 
 
-def timeline_section(entries: List[Dict], section: str, styles, col_widths=None) -> Table:
-  col_widths = col_widths or [1.45 * inch, USABLE_W - 1.45 * inch]
-  rows: List = []
-  section_entries = [e for e in entries if e.get("section") == section]
-  for entry in section_entries:
-    span = entry.get("span", "")
-    left = paragraph(span, styles["TimelineDate"])
-    body = entry_block(entry, styles)
-    rows.append([left, body])
-  if not rows:
-    rows.append([paragraph("—", styles["Muted"]), paragraph("", styles["Body"])])
-  table = Table(rows, colWidths=col_widths, hAlign="LEFT")
+def timeline_entry(entry: Dict, styles) -> Table:
+  span = entry.get("span", "")
+  date = paragraph(span.replace("–", "–\n", 1) if len(span) > 22 else span, styles["TimelineDate"])
+  body = entry_block(dict(entry, span=""), styles)
+  date_width = 1.45 * inch
+  table = Table([[date, body]], colWidths=[date_width, USABLE_W - date_width], hAlign="LEFT")
   styles_table = [
     ("VALIGN", (0, 0), (-1, -1), "TOP"),
-    ("RIGHTPADDING", (0, 0), (0, -1), 10),
+    ("LEFTPADDING", (0, 0), (0, -1), 0),
+    ("RIGHTPADDING", (0, 0), (0, -1), 8),
     ("LEFTPADDING", (1, 0), (1, -1), 8),
+    ("RIGHTPADDING", (1, 0), (1, -1), 0),
     ("TOPPADDING", (0, 0), (-1, -1), 0),
     ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
   ]
@@ -392,7 +387,7 @@ def render_technical_skills_compact(skills: List[Dict], styles) -> Table:
       title, detail = split_skill_label(item.get("name", ""))
       text = f"<b>{title}</b>"
       if detail:
-        text += f"<br/><font color='{COLOR_MUTED}'>{detail}</font>"
+        text += f"<br/><font color='#{COLOR_MUTED.hexval()[2:]}'>{detail}</font>"
       cell = Table(
         [[icon if icon is not None else Spacer(0.18 * inch, 0), paragraph(text, styles["Chip"])]],
         colWidths=[0.24 * inch, half_w - 0.24 * inch],
@@ -460,23 +455,25 @@ def render_contact(contact_info: List[Dict], styles) -> Table:
     "scholar": "googlescholar",
   }
 
-  def contact_cell(label: str, val: str) -> List:
+  def contact_cell(label: str, val: str) -> Table:
     icon_name = icon_files.get(label.lower())
     icon = load_icon(icon_name) if icon_name else None
     href = None
     display = val
     if label.lower() == "email" and "@" in val:
       href = f"mailto:{val}"
+    elif label == "site":
+      href = val
+      display = val.removeprefix("https://").rstrip("/")
     elif val.startswith("http"):
       href = val
     if href:
-      display = f"<a href='{href}' color='blue'>{val}</a>"
-    txt = paragraph(display, styles["Body"])
-    if icon:
-      return [icon, txt]
-    if label.lower() == "site":
-      return [paragraph("www", styles["Muted"]), txt]
-    return [Spacer(0, 0), txt]
+      display = f"[{display}]({href})"
+    if label == "site":
+      icon = skill_icon_drawing("globe", 11)
+    cell = Table([[icon or Spacer(11, 1), paragraph(display, styles["Contact"])]], colWidths=[16, None], hAlign="LEFT")
+    cell.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0), ("TOPPADDING", (0, 0), (-1, -1), 0), ("BOTTOMPADDING", (0, 0), (-1, -1), 0)]))
+    return cell
 
   items: List = []
   for c in contact_info:
@@ -490,13 +487,9 @@ def render_contact(contact_info: List[Dict], styles) -> Table:
   rows: List = []
   for i in range(0, len(items), cols):
     rows.append(items[i : i + cols])
-  # normalize row lengths
-  max_len = max(len(r) for r in rows)
-  for r in rows:
-    while len(r) < max_len:
-      r.append([Spacer(0, 0), Spacer(0, 0)])
-  col_widths = [1.75 * inch] * max_len
-  tbl = Table(rows, colWidths=col_widths)
+  for row in rows:
+    row.extend([""] * (cols - len(row)))
+  tbl = Table(rows, colWidths=[150, 104, 108], hAlign="LEFT")
   tbl.setStyle(
     TableStyle(
       [
@@ -517,42 +510,12 @@ def build_pdf(data: dict) -> None:
   styles.add(ParagraphStyle(name="Subtitle", fontSize=11, leading=14, spaceAfter=8, textColor=COLOR_PRIMARY))
   styles.add(ParagraphStyle(name="Body", fontSize=9.5, leading=12, textColor=COLOR_TEXT))
   styles.add(ParagraphStyle(name="Muted", fontSize=9, leading=11, textColor=COLOR_MUTED))
-  styles.add(ParagraphStyle(name="Section", fontSize=10, leading=13, textColor=COLOR_PRIMARY, spaceAfter=6))
-  styles.add(ParagraphStyle(name="EntryTitle", fontSize=10.5, leading=13, textColor=COLOR_TEXT))
-  styles.add(ParagraphStyle(name="Chip", fontSize=9, leading=11, textColor=COLOR_TEXT))
+  styles.add(ParagraphStyle(name="Section", fontSize=10, leading=13, spaceBefore=5, spaceAfter=6, textColor=COLOR_PRIMARY, keepWithNext=True))
   styles.add(ParagraphStyle(name="TimelineDate", fontSize=9, leading=11, textColor=COLOR_PRIMARY, alignment=1))
-  # Scannable headline tagline
-  styles.add(ParagraphStyle(name="Headline", fontSize=9, leading=12, textColor=COLOR_PRIMARY, spaceAfter=4))
-  # ATS keyword block — visible to text extractors / AI bots but rendered in white so it stays
-  # discreet on the printed page. Contains only terms that are genuinely supported by the CV.
-  styles.add(
-    ParagraphStyle(
-      name="AtsHidden",
-      fontSize=4,
-      leading=5,
-      textColor=colors.white,
-    )
-  )
-
-  ats_keywords = [
-    "Clinical Data Manager", "Clinical Data Management", "Data Scientist",
-    "Bioinformatics", "Clinical Bioinformatics", "Genomics", "Next Generation Sequencing",
-    "NGS", "Whole Genome Sequencing", "WGS", "Whole Exome Sequencing", "WES",
-    "Single Cell Sequencing", "Genome Assembly", "Phylogenetics",
-    "Healthcare Analytics", "Health Data", "Patient Outcomes",
-    "Data Quality", "Data Governance", "Data Engineering", "ETL",
-    "Business Intelligence", "BI", "Power BI", "KPI", "Dashboards",
-    "Python", "R", "Bash", "SQL", "AWK",
-    "Cluster Computing", "HPC", "Cloud Computing", "AWS", "Azure", "Docker", "Containers",
-    "LLM", "Large Language Models", "Machine Learning", "Local AI", "RAG", "Retrieval Augmented Generation", "n8n", "On-site Model Hosting",
-    "Good Clinical Practice", "GCP", "GDPR", "ISO-20916", "IVDR",
-    "Clinical Performance Studies", "Product Validation", "Regulatory Compliance",
-    "Risk-Based Monitoring", "Grant Proposals",
-    "Teaching", "Mentoring", "Training", "Reproducibility",
-    "CHUV", "Lausanne University Hospital", "SOPHiA GENETICS",
-    "Swiss Institute of Bioinformatics", "SIB", "University of Lausanne", "UNIL",
-    "University of Bern", "Switzerland", "English", "French", "Arabic",
-  ]
+  styles.add(ParagraphStyle(name="Chip", fontSize=9, leading=11, textColor=COLOR_TEXT))
+  styles.add(ParagraphStyle(name="Contact", fontSize=8.8, leading=12, textColor=COLOR_TEXT))
+  styles.add(ParagraphStyle(name="EntryTitle", fontSize=10.5, leading=13, textColor=COLOR_TEXT))
+  styles.add(ParagraphStyle(name="Headline", fontSize=9, leading=12, spaceAfter=4, textColor=COLOR_PRIMARY))
 
   doc = SimpleDocTemplate(
     str(OUTPUT_PATH),
@@ -564,103 +527,63 @@ def build_pdf(data: dict) -> None:
     title=f"{NAME} — {TITLE}",
     author=NAME,
     subject="Resume / CV",
-    keywords=", ".join(ats_keywords),
     creator="wgharib.github.io",
   )
 
   flow: List = []
-  tb = data.get("text_blocks", {})
-  intro = tb.get("intro", "")
+  text = data.get("text_blocks", {})
   entries = data.get("entries", [])
-  skills = data.get("skills", [])
-  soft_skills = data.get("soft_skills", [])
-  languages = data.get("languages", [])
-  contact_info = [
-    c for c in data.get("contact_info", [])
-    if "chuv.ch" not in str(c.get("value", "")).lower()
-    and c.get("id", "").lower() not in {"mobile", "phone", "tel"}
-  ]
-
-  # Header
-  header_row: List = []
-  left_col: List = [
-    paragraph(f"Walid <b><font color='{COLOR_PRIMARY}'>Gharib</font></b>", styles["Name"]),
+  contacts = [item for item in data.get("contact_info", []) if item["id"] in {"email", "linkedin", "citizenship", "home"} and "chuv.ch" not in item["value"].lower()]
+  heading = [
+    paragraph(f"Walid <b><font color='#{COLOR_PRIMARY.hexval()[2:]}' >Gharib</font></b>", styles["Name"]),
     paragraph(TITLE, styles["Subtitle"]),
-    render_contact(contact_info, styles),
+    render_contact(contacts, styles),
   ]
-  header_row.append(left_col)
   if PHOTO_PATH.exists():
-    reader = ImageReader(str(PHOTO_PATH))
-    iw, ih = reader.getSize()
-    max_w, max_h = 1.3 * inch, 1.3 * inch
-    scale = min(max_w / iw, max_h / ih)
-    img = Image(str(PHOTO_PATH), width=iw * scale, height=ih * scale)
-    img.hAlign = "RIGHT"
-    header_row.append([img])
-    col_widths = [5.6 * inch, 1.4 * inch]
+    width, height = ImageReader(str(PHOTO_PATH)).getSize()
+    scale = 94 / max(width, height)
+    photo = Image(str(PHOTO_PATH), width=width * scale, height=height * scale)
+    header = Table([[heading, photo]], colWidths=[USABLE_W - 94, 94], hAlign="LEFT")
+    header.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0), ("ALIGN", (1, 0), (1, 0), "RIGHT")]))
+    flow.append(header)
   else:
-    col_widths = [USABLE_W]
-  header_table = Table([header_row], colWidths=col_widths)
-  header_table.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP")]))
-  flow.append(header_table)
-  flow.append(Spacer(1, 6))
+    flow.extend(heading)
+  flow.extend([
+    Spacer(1, 6),
+    paragraph(text.get("header_keywords", ""), styles["Headline"]),
+    Spacer(1, 4),
+    paragraph(text["intro"], styles["Body"]),
+    Spacer(1, 8),
+  ])
 
-  # Scannable headline tagline
-  flow.append(paragraph(
-    "10+ yrs \u00b7 Clinical Data Management \u00b7 Bioinformatics \u00b7 Data Quality \u00b7 Public Healthcare \u00b7 Private Genomics \u00b7 Academic Research",
-    styles["Headline"]
-  ))
-  flow.append(Spacer(1, 4))
-
-  # Summary
-  if intro:
-    flow.append(paragraph(intro, styles["Body"]))
-    flow.append(Spacer(1, 8))
-
-  # Experience
-  flow.append(build_section_title("Experience", styles))
-  flow.append(timeline_section(entries, "industry_positions", styles))
-  flow.append(Spacer(1, 5))
-
-  # Research & Teaching
-  flow.append(build_section_title("Research & Lecturing", styles))
-  flow.append(timeline_section(entries, "research_positions", styles))
-  flow.append(timeline_section(entries, "teaching_positions", styles))
-
-  # Education
-  flow.append(build_section_title("Education", styles))
-  flow.append(timeline_section(entries, "education", styles))
-  flow.append(Spacer(1, 5))
-
-  # Technical Skills
+  for heading, section in [
+    ("Experience", "industry_positions"),
+    ("Research", "research_positions"),
+    ("Teaching", "teaching_positions"),
+    ("Education", "education"),
+  ]:
+    section_entries = [entry for entry in entries if entry["section"] == section]
+    if section_entries:
+      flow.append(build_section_title(heading, styles))
+      flow.extend(timeline_entry(entry, styles) for entry in section_entries)
   flow.append(build_section_title("Technical Skills", styles))
-  flow.append(render_technical_skills_compact(skills, styles))
-  flow.append(Spacer(1, 5))
-
-  # Soft Skills (compact 2-col grid)
-  if soft_skills:
-    flow.append(build_section_title("Soft Skills", styles))
-    flow.append(render_soft_skills_compact(soft_skills, styles))
-    flow.append(Spacer(1, 5))
-
-  # Languages — compact inline (saves space vs bars)
+  flow.append(render_technical_skills_compact(data.get("skills", []), styles))
   flow.append(build_section_title("Languages", styles))
-  lang_line = "  \u00b7  ".join(
-    f"{lang.get('name','')} ({pct(lang.get('level',0))}%)"
-    for lang in languages
-  )
-  flow.append(paragraph(lang_line, styles["Body"]))
-  flow.append(Spacer(1, 8))
-
-  # Publications
+  flow.append(paragraph(", ".join(item["name"] for item in data.get("languages", [])), styles["Body"]))
   flow.append(build_section_title("Publications", styles))
   flow.extend(render_entries(entries, "academic_articles", styles))
 
-  # ATS keywords (white text, present in the PDF text layer for AI/ATS extraction)
-  flow.append(Spacer(1, 12))
-  flow.append(paragraph("Keywords: " + " · ".join(ats_keywords), styles["AtsHidden"]))
+  def footer(canvas, document):
+    canvas.saveState()
+    canvas.setStrokeColor(COLOR_DIVIDER)
+    canvas.line(MARGIN, 34, PAGE_W - MARGIN, 34)
+    canvas.setFont("Helvetica", 8.5)
+    canvas.setFillColor(COLOR_MUTED)
+    canvas.drawString(MARGIN, 20, NAME)
+    canvas.drawRightString(PAGE_W - MARGIN, 20, str(document.page))
+    canvas.restoreState()
 
-  doc.build(flow)
+  doc.build(flow, onFirstPage=footer, onLaterPages=footer)
   print(f"Wrote {OUTPUT_PATH}")
 
 
