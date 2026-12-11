@@ -180,7 +180,8 @@ def bullet_list(items: List[str], styles) -> ListFlowable:
     start="circle",
     bulletColor=COLOR_TEXT,
     leftIndent=12,
-    bulletFontSize=9,
+    bulletFontSize=7,
+    bulletOffsetY=-1,
   )
 
 
