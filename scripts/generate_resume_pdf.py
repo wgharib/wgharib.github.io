@@ -515,7 +515,6 @@ def build_pdf(data: dict) -> None:
   styles.add(ParagraphStyle(name="Chip", fontSize=9, leading=11, textColor=COLOR_TEXT))
   styles.add(ParagraphStyle(name="Contact", fontSize=8.8, leading=12, textColor=COLOR_TEXT))
   styles.add(ParagraphStyle(name="EntryTitle", fontSize=10.5, leading=13, textColor=COLOR_TEXT))
-  styles.add(ParagraphStyle(name="Headline", fontSize=9, leading=12, spaceAfter=4, textColor=COLOR_PRIMARY))
 
   doc = SimpleDocTemplate(
     str(OUTPUT_PATH),
@@ -550,8 +549,6 @@ def build_pdf(data: dict) -> None:
     flow.extend(heading)
   flow.extend([
     Spacer(1, 6),
-    paragraph(text.get("header_keywords", ""), styles["Headline"]),
-    Spacer(1, 4),
     paragraph(text["intro"], styles["Body"]),
     Spacer(1, 8),
   ])
